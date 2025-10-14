@@ -12,6 +12,11 @@ export interface User {
 }
 
 export class UserModel {
+  static async getAllUsers(): Promise<User[]> {
+    const [rows] = await pool.execute('SELECT * FROM users');
+    const users = rows as User[];
+    return users;
+  }
   static async findByEmail(email: string): Promise<User | null> {
     const [rows] = await pool.execute(
       'SELECT * FROM users WHERE email = ?',
